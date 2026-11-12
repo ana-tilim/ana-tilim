@@ -1,0 +1,10 @@
+*-debug.log
+*-error.log
+coverage/
+dist/
+tmp/
+node_modules/
+.idea/
+.vscode/
+.env
+.DS_Store

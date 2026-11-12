@@ -1,0 +1,59 @@
+{
+  "app": { "title": "Ana Tilim - Learn Uyghur" },
+  "menu": {
+    "title": "ئانا تىلىم",
+    "subtitle": "بىللە ئۈگىنەيلى",
+    "totalStars": "{count} stars earned",
+    "activities": {
+      "alphabet": {
+        "title": "ئېلىپبە",
+        "description": "ھەرىپلەنى ئوقۇشنى ئۈگىنەيلى"
+      },
+      "pictureQuiz": {
+        "title": "ھەرىپ تىپىش",
+        "description": "بۇ سۆز قايسى ھەرىپ بىلەن باشلانغان، قېنى تىپىپ بىقىڭ "
+      }
+    }
+  },
+  "progress": {
+    "title": "Today's progress",
+    "todayStars": "{done} of {goal} stars today",
+    "goalReached": "Daily goal reached!",
+    "streak": "{count}-day streak",
+    "startStreak": "Reach your goal to start a streak"
+  },
+  "pictureQuiz": {
+    "title": "Picture Quiz",
+    "progress": "Question {current} of {total}",
+    "starsEarned": "{count} stars earned",
+    "totalStars": "Total stars: {count}",
+    "question": "Which letter does this word start with?",
+    "listen": "Listen",
+    "correct": "Correct!",
+    "tryAgain": "Not quite. Try again!",
+    "wrong": "Not quite. It starts with {letter}.",
+    "next": "Next",
+    "finish": "See results",
+    "result": "You got {score} of {total} right!"
+  },
+  "alphabet": {
+    "title": "Uyghur Alphabet",
+    "hint": "Tap a letter to hear it.",
+    "earnHint": "Listen to each new letter all the way through to earn a star (once per letter each day).",
+    "noVoice": "No Uyghur voice found on this device. Using a similar voice instead - pronunciation may be approximate."
+  },
+  "buttons": {
+    "settings": "Settings",
+    "backToMenu": "Back to Menu",
+    "playAgain": "Play Again",
+    "close": "Close"
+  },
+  "settings": {
+    "title": "Settings",
+    "interfaceLanguage": "Interface language",
+    "soundEffects": "Sound effects",
+    "on": "On",
+    "off": "Off"
+  },
+  "languages": { "en": "English", "ug": "ئۇيغۇرچە" }
+}
