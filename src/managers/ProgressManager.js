@@ -58,7 +58,37 @@ export class ProgressManager {
 
   getDay(key = dateKey()) {
     const saved = this.#days[key]
-    return { ...EMPTY_DAY, ...saved, letters: [ ...(saved?.letters ?? []) ] }
+    return {
+      ...EMPTY_DAY,
+      ...saved,
+      letters: [ ...(saved?.letters ?? []) ],
+      pages: [ ...(saved?.pages ?? []) ],
+    }
+  }
+
+  /** Book pages (as "bookId:pageIndex") the learner has already earned a star for today. */
+  getReadPages() {
+    return new Set(this.getDay().pages)
+  }
+
+  /**
+   * Record that a book page was read. The first time each distinct page is read on a given day it
+   * earns one star toward the daily goal; re-reading it the same day earns nothing.
+   * @param {string} pageKey - "bookId:pageIndex"
+   * @returns {boolean} true if this earned a star
+   */
+  recordPageRead(pageKey) {
+    const key = dateKey()
+    const before = this.getDay(key)
+    if (before.pages.includes(pageKey)) { return false }
+
+    const day = { ...before, stars: before.stars + 1, pages: [ ...before.pages, pageKey ] }
+    this.#days[key] = day
+    this.#save()
+
+    const goalJustReached = before.stars < DAILY_GOAL_STARS && day.stars >= DAILY_GOAL_STARS
+    this.#events.dispatch(EventType.PROGRESS_CHANGED, { goalJustReached })
+    return true
   }
 
   /** Alphabet positions the learner has already earned a star for today. */

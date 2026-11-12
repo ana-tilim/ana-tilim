@@ -12,8 +12,53 @@
       "pictureQuiz": {
         "title": "رەسىم سىناق",
         "description": "رەسىمگە قاراپ، سۆزنىڭ قايسى ھەرپ بىلەن باشلىنىدىغانلىقىنى تاپىڭ."
+      },
+      "buildWord": {
+        "title": "سۆز ياساش",
+        "description": "رەسىمگە قاراپ، ھەرپلەرنى توغرا تەرتىپ بىلەن تىزىپ سۆز ياساڭ."
+      },
+      "books": {
+        "title": "كىتاب ئوقۇش",
+        "description": "قىسقا كىتابلارنى ئوقۇپ ئۆگىنىڭ."
       }
     }
+  },
+  "buildWord": {
+    "title": "سۆز ياساش",
+    "progress": "{total} دىن {current}-سۆز",
+    "hint": "ھەرپلەرنى توغرا تەرتىپ بىلەن چېكىڭ",
+    "starsEarned": "{count} يۇلتۇز قولغا كەلتۈرۈلدى",
+    "totalStars": "ئومۇمىي يۇلتۇز: {count}",
+    "listen": "ئاڭلاش",
+    "correct": "توغرا!",
+    "tryAgain": "خاتا. يېشىل ھەرپلەر توغرا، قالغانلىرىنى قايتا سىناڭ!",
+    "revealed": "خاتا. توغرا سۆز:",
+    "next": "كېيىنكى",
+    "finish": "نەتىجە",
+    "result": "{total} دىن {score} سۆز توغرا ياسالدى!"
+  },
+  "books": {
+    "title": "كىتاب ئوقۇش",
+    "libraryHint": "ئوقۇماقچى بولغان كىتابنى تاللاڭ.",
+    "level": "{level}-دەرىجە",
+    "pages": "{count} بەت",
+    "statusNew": "يېڭى",
+    "statusContinue": "داۋاملاشتۇرۇش: {total} بەتنىڭ {page}-بېتى",
+    "statusDone": "ئوقۇلدى ✓",
+    "page": "{total} بەتنىڭ {current}-بېتى",
+    "previous": "ئالدىنقى",
+    "next": "كېيىنكى",
+    "finish": "تامام",
+    "readToMe": "ئوقۇپ بەر",
+    "showLatin": "لاتىن ھەرپلىرى",
+    "showEnglish": "ئىنگلىزچە",
+    "finishedMessage": "كىتابنى ئوقۇپ بولدىڭىز!",
+    "readAgain": "قايتا ئوقۇش",
+    "backToBooks": "كىتابلارغا قايتىش"
+  },
+  "welcome": {
+    "greeting": "ئۇيغۇرچىنى بىللە ئۆگىنەيلى.",
+    "start": "باشلايلى"
   },
   "progress": {
     "title": "بۈگۈنكى ئىلگىرىلەش",
@@ -45,12 +90,14 @@
   "buttons": {
     "settings": "تەڭشەك",
     "backToMenu": "تىزىملىككە قايتىش",
+    "backToWelcome": "باشبەتكە قايتىش",
     "playAgain": "قايتا ئوينا",
+
     "close": "ياپ"
   },
   "settings": {
     "title": "تەڭشەك",
-    "interfaceLanguage": "ئىنتېرفېيس تىلى",
+    "interfaceLanguage": "تىلنى تاللاڭ",
     "soundEffects": "ئاۋاز ئۈنۈمى",
     "on": "ئوچۇق",
     "off": "تاقالغان"

@@ -1,6 +1,7 @@
 import { LocalizationManager } from '../managers/LocalizationManager.js'
 import { AudioManager } from '../managers/AudioManager.js'
 import { ProgressManager } from '../managers/ProgressManager.js'
+import { ReadingManager } from '../managers/ReadingManager.js'
 import { ScoreManager } from '../managers/ScoreManager.js'
 import { SfxManager } from '../managers/SfxManager.js'
 import { SpeechSynthesizerManager } from '../managers/SpeechSynthesizerManager.js'
@@ -15,8 +16,10 @@ export const singletons = {
   sfxManager: null,
   audioManager: null,
   progressManager: null,
+  readingManager: null,
 
   async initialize() {
+    this.readingManager = new ReadingManager()
     this.progressManager = new ProgressManager()
     this.audioManager = new AudioManager()
     this.sfxManager = new SfxManager()

@@ -12,22 +12,69 @@
       "pictureQuiz": {
         "title": "ھەرىپ تىپىش",
         "description": "بۇ سۆز قايسى ھەرىپ بىلەن باشلانغان، قېنى تىپىپ بىقىڭ "
+      },
+      "buildWord": {
+        "title": "سۆز ياسايلى",
+        "description": "رەسىمگە قاراپ، ھەرىپلەرنى توغرا تەرتىپ بىلەن تىزىپ سۆز ياسايلى"
+      },
+      "books": {
+        "title": "كىتاب ئوقۇيلى",
+        "description": "قىسقا كىتابلارنى ئوقۇپ ئۈگىنەيلى"
       }
     }
   },
+  "buildWord": {
+    "title": "سۆز ياسايلى",
+    "progress": "Word {current} of {total}",
+    "hint": "ھەرىپلەرنى توغرا تەرتىپ بىلەن چېكىڭ",
+    "starsEarned": "{count} stars earned",
+    "totalStars": "Total stars: {count}",
+    "listen": "Listen",
+    "correct": "Correct!",
+    "tryAgain": "Not quite. The green letters are right - try the rest again!",
+    "revealed": "Not quite. The word is",
+    "next": "Next",
+    "finish": "See results",
+    "result": "You built {score} of {total} words!"
+  },
+  "books": {
+    "title": "كىتاب ئوقۇيلى",
+    "libraryHint": "Choose a book to read.",
+    "level": "Level {level}",
+    "pages": "{count} pages",
+    "statusNew": "New",
+    "statusContinue": "Continue: page {page} of {total}",
+    "statusDone": "Read ✓",
+    "page": "Page {current} of {total}",
+    "previous": "Previous",
+    "next": "Next",
+    "finish": "Finish",
+    "readToMe": "Read to me",
+    "showLatin": "Latin letters",
+    "showEnglish": "English",
+    "finishedMessage": "You finished the book!",
+    "readAgain": "Read again",
+    "backToBooks": "Back to books"
+  },
+  "welcome": {
+    "greeting": "ئۇيغۇرچىنى بىللە ئۆگىنەيلى.",
+    "start": "Start"
+  },
   "progress": {
-    "title": "Today's progress",
+    "title": "بۈگۈنكى نەتىجىڭىز",
     "todayStars": "{done} of {goal} stars today",
     "goalReached": "Daily goal reached!",
     "streak": "{count}-day streak",
     "startStreak": "Reach your goal to start a streak"
   },
   "pictureQuiz": {
-    "title": "Picture Quiz",
+    "title": "ھەرىپ تاپايلى",
     "progress": "Question {current} of {total}",
+
+
     "starsEarned": "{count} stars earned",
     "totalStars": "Total stars: {count}",
-    "question": "Which letter does this word start with?",
+    "question": "بۇ قايسى ھەرىپ بىلەن باشلانغان؟",
     "listen": "Listen",
     "correct": "Correct!",
     "tryAgain": "Not quite. Try again!",
@@ -45,12 +92,13 @@
   "buttons": {
     "settings": "Settings",
     "backToMenu": "Back to Menu",
+    "backToWelcome": "Back to Welcome",
     "playAgain": "Play Again",
     "close": "Close"
   },
   "settings": {
     "title": "Settings",
-    "interfaceLanguage": "Interface language",
+    "interfaceLanguage": "Select language",
     "soundEffects": "Sound effects",
     "on": "On",
     "off": "Off"

@@ -1,4 +1,5 @@
 import { singletons } from '../classes/Singletons.js'
+import { celebrateStar } from '../classes/StarEffect.js'
 import { EventType } from '../config/EventType.js'
 import { LEARNING_LANGUAGE } from '../config/languages.js'
 import { alphabet } from '../config/languageData/alphabets/alphabet.js'
@@ -14,7 +15,7 @@ const STYLES = `
     position: relative; width: 100%; height: 100%; overflow-y: auto;
     display: flex; flex-direction: column; align-items: center;
     padding: 5.5em 1.5em 2em;
-    background: url(/background.jpg) center/cover fixed no-repeat, #ffffff;
+    background: url(${import.meta.env.BASE_URL}background.jpg) center/cover fixed no-repeat, #ffffff;
     font-family: var(--font-ui, system-ui, sans-serif);
   }
   h1 { margin: 0 0 0.25em; color: #0f766e; text-align: center; }
@@ -174,47 +175,8 @@ class PictureQuizActivity extends HTMLElement {
    * while sparkles burst outward. Uses fixed-position elements removed when they finish.
    */
   #celebrate() {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { return }
     const root = this.shadowRoot
-    const source = root.querySelector('.choice.correct')?.getBoundingClientRect()
-    const target = root.querySelector('.star.pop')?.getBoundingClientRect()
-    if (!source || !target) { return }
-
-    const sx = source.left + source.width / 2
-    const sy = source.top + source.height / 2
-    const make = (text, size) => {
-      const el = document.createElement('span')
-      el.textContent = text
-      el.style.cssText = `position:fixed;left:${sx}px;top:${sy}px;font-size:${size}px;` +
-        'pointer-events:none;z-index:50;transform:translate(-50%,-50%);will-change:transform,opacity;'
-      root.appendChild(el)
-      return el
-    }
-
-    // Big star: pop in place, then fly to the bar slot
-    const dx = target.left + target.width / 2 - sx
-    const dy = target.top + target.height / 2 - sy
-    const big = make('⭐', 96)
-    big.animate([
-      { transform: 'translate(-50%,-50%) scale(0.2) rotate(-40deg)', opacity: 0 },
-      { transform: 'translate(-50%,-50%) scale(1.5) rotate(10deg)', opacity: 1, offset: 0.35 },
-      { transform: 'translate(-50%,-50%) scale(1.2) rotate(0deg)', opacity: 1, offset: 0.55 },
-      { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(0.25)`, opacity: 0.9 },
-    ], { duration: 1100, easing: 'ease-in-out' }).onfinish = () => big.remove()
-
-    // Sparkles radiating outward
-    const sparkles = [ '✨', '⭐', '✨', '🌟' ]
-    const count = 14
-    for (let i = 0; i < count; i++) {
-      const angle = (i / count) * Math.PI * 2 + Math.random() * 0.4
-      const dist = 90 + Math.random() * 90
-      const spark = make(sparkles[i % sparkles.length], 18 + Math.random() * 16)
-      spark.animate([
-        { transform: 'translate(-50%,-50%) scale(0.3)', opacity: 1 },
-        { transform: `translate(calc(-50% + ${Math.cos(angle) * dist}px), calc(-50% + ${Math.sin(angle) * dist}px)) scale(1.2)`, opacity: 0 },
-      ], { duration: 800 + Math.random() * 400, easing: 'cubic-bezier(0.2, 0.8, 0.3, 1)', delay: 80 })
-        .onfinish = () => spark.remove()
-    }
+    celebrateStar(root, root.querySelector('.choice.correct'), root.querySelector('.star.pop'))
   }
 
   #next() {

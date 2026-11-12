@@ -9,7 +9,7 @@ const STYLES = `
   :host {
     position: relative; width: 100%; height: 100%; overflow-y: auto;
     display: block; padding: 5.5em 1.5em 2em;
-    background: url(/background.jpg) center/cover fixed no-repeat, #ffffff;
+    background: url(${import.meta.env.BASE_URL}background.jpg) center/cover fixed no-repeat, #ffffff;
     font-family: var(--font-ui, system-ui, sans-serif);
   }
   h1 { text-align: center; margin: 0 0 0.25em; color: #0f766e; }
@@ -72,6 +72,8 @@ class AlphabetActivity extends HTMLElement {
   connectedCallback() {
     this.#loc = singletons.localizationManager
     this.#speech = singletons.speechSynthesizerManager
+    // Load and level all 32 clips now (about 450 KB) so the first tap plays instantly
+    singletons.audioManager.preload(alphabet.map((_, i) => getLetterAudio(i)).filter(Boolean))
     this.render()
     this.#events.on(EventType.LANGUAGE_CHANGED, () => this.render())
     this.#events.on(EventType.SYNTHESIZER_END, () => this.#clearPlaying())
