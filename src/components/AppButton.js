@@ -1,6 +1,7 @@
 const STYLES = `
   :host { position: absolute; z-index: 11; display: block; }
   :host([position='top-left']) { top: 20px; inset-inline-start: 20px; }
+  :host([position='top-left-physical']) { top: 20px; left: 20px; }
   :host([position='top-right']) { top: 20px; inset-inline-end: 20px; }
   :host([position='bottom-left']) { bottom: 20px; inset-inline-start: 20px; }
   :host([position='bottom-right']) { bottom: 20px; inset-inline-end: 20px; }
@@ -21,6 +22,7 @@ const STYLES = `
  * Configure with setOptions({ content, label, position, clickHandler }).
  * position: top-left (default) | top-right | bottom-left | bottom-right.
  * Positions are logical (inline-start/end), so they flip automatically in RTL.
+ * top-left-physical always sits at the screen's left edge, even in RTL.
  */
 class AppButton extends HTMLElement {
   #content = ''

@@ -3,6 +3,7 @@ import { EventType } from '../config/EventType.js'
 import { LEARNING_LANGUAGE } from '../config/languages.js'
 import { alphabet } from '../config/languageData/alphabets/alphabet.js'
 import { getLetterAudio } from '../config/languageData/alphabets/alphabetAudio.js'
+import { LetterTracingDialog } from './LetterTracingDialog.js'
 import { EventManager } from '../managers/EventManager.js'
 
 const STYLES = `
@@ -92,6 +93,7 @@ class AlphabetActivity extends HTMLElement {
   /** Plays the recorded letter; falls back to speech synthesis if there's no recording. */
   async #play(card) {
     const index = Number(card.dataset.index)
+    this.#openTracing(index, card)
     this.#clearPlaying()
     card.classList.add('playing')
 
@@ -113,6 +115,25 @@ class AlphabetActivity extends HTMLElement {
     if (finished) {
       this.#earnStar(card, index)
     }
+  }
+
+  #openTracing(index, card) {
+    const t = key => this.#loc.t(key)
+    LetterTracingDialog.open({
+      letter: alphabet[index].letter,
+      latin: alphabet[index].latin,
+      title: t('alphabet.tracing.title'),
+      hint: t('alphabet.tracing.hint'),
+      clearLabel: t('alphabet.tracing.clear'),
+      closeLabel: t('alphabet.tracing.close'),
+      checkLabel: t('alphabet.tracing.check'),
+      scoreLabels: {
+        retry: t('alphabet.tracing.retry'), ok: t('alphabet.tracing.ok'),
+        good: t('alphabet.tracing.good'), great: t('alphabet.tracing.great'),
+      },
+      // A good trace counts as practice too (still once per letter per day)
+      onScore: () => this.#earnStar(card, index),
+    })
   }
 
   /** First time hearing this letter today: star toward the daily goal (+ lifetime total). */
@@ -168,7 +189,7 @@ class AlphabetActivity extends HTMLElement {
     back.setOptions({
       content: '←',
       label: t('buttons.backToMenu'),
-      position: 'top-left',
+      position: 'top-left-physical',
       clickHandler: () => this.#events.dispatch(EventType.NAVIGATE, { screen: 'menu' }),
     })
     this.shadowRoot.appendChild(back)

@@ -198,7 +198,7 @@ class BookReadingActivity extends HTMLElement {
     back.setOptions({
       content: '←',
       label: this.#book ? t('books.backToBooks') : t('buttons.backToMenu'),
-      position: 'top-left',
+      position: 'top-left-physical',
       clickHandler: () => {
         if (this.#book) {
           this.#closeBook()

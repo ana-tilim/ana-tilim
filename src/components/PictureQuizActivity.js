@@ -211,7 +211,7 @@ class PictureQuizActivity extends HTMLElement {
     back.setOptions({
       content: '←',
       label: t('buttons.backToMenu'),
-      position: 'top-left',
+      position: 'top-left-physical',
       clickHandler: () => this.#events.dispatch(EventType.NAVIGATE, { screen: 'menu' }),
     })
     this.shadowRoot.appendChild(back)

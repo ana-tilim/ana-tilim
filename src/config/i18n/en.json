@@ -87,7 +87,8 @@
     "title": "Uyghur Alphabet",
     "hint": "Tap a letter to hear it.",
     "earnHint": "Listen to each new letter all the way through to earn a star (once per letter each day).",
-    "noVoice": "No Uyghur voice found on this device. Using a similar voice instead - pronunciation may be approximate."
+    "noVoice": "No Uyghur voice found on this device. Using a similar voice instead - pronunciation may be approximate.",
+    "tracing": { "title": "Trace", "hint": "Trace the letter with your finger or mouse.", "clear": "Clear", "close": "Close", "check": "Check", "retry": "Try again - follow the letter shape.", "ok": "Good try!", "good": "Great job!", "great": "Perfect!" }
   },
   "buttons": {
     "settings": "Settings",
