@@ -100,18 +100,20 @@ dispatch `EventType.NAVIGATE` with `{ screen, ...params }`; the screen receives 
 starts again on the welcome page, and an activity's progress within a screen (like a half-finished
 quiz round) isn't kept when you leave it with Back.
 
-## Deploying (GitHub Pages)
+## Deploying (Cloudflare Pages)
 
-`.github/workflows/deploy.yml` lints, builds and publishes `dist/` to GitHub Pages on every push
-to `main` (or by hand from the repo's Actions tab). One-time setup: push this folder to a GitHub
-repo, then in the repo go to Settings > Pages > Source and choose **GitHub Actions**. The site is
-then at `https://<username>.github.io/<repo-name>/`.
+The site is a static build hosted on Cloudflare Pages at `https://ana-tilim.pages.dev`. To update it,
+run `npm run build`, then upload `dist/` from a folder outside this project (Wrangler rewrites
+`package.json` and `vite.config.js` if run inside it):
 
-The workflow sets `VITE_BASE` to `/<repo-name>/` for the build (`/` for a `<username>.github.io`
-repo), which `vite.config.js` uses as `base`. In code, build file URLs from
-`import.meta.env.BASE_URL` (for example `${import.meta.env.BASE_URL}background.jpg`) instead of a
-leading `/`, or they will break on the deployed site. The site is public, and progress is saved
-per browser.
+```
+npx wrangler pages deploy "<path-to>/ana-tilim/dist" --project-name ana-tilim --branch main
+```
+
+The first time, log in with `npx wrangler login`. The site is served from the root (`/`), so the
+default `base` in `vite.config.js` is right; `VITE_BASE` is only needed for a subpath. In code, build
+file URLs from `import.meta.env.BASE_URL` (for example `${import.meta.env.BASE_URL}background.jpg`)
+instead of a leading `/`. The site is public, and progress is saved per browser.
 
 ## Services
 
