@@ -14,8 +14,16 @@
 
 * { box-sizing: border-box; }
 
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
 html, body {
   margin: 0;
+  overscroll-behavior: none;
+  -webkit-touch-callout: none;
   padding: 0;
   width: 100%;
   height: 100%;
@@ -28,7 +36,11 @@ app-root {
   display: flex;
   width: 100vw;
   height: 100vh;
+  height: 100dvh; /* iPad Safari: 100vh ignores the toolbar */
   overflow: hidden;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 /* Text in Uyghur (Arabic script, right-to-left) */

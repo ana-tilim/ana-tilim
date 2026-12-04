@@ -1,3 +1,5 @@
+import { unlockContext } from './audioUnlock.js'
+
 /** Loudest sample after normalising (0 to 1). 0.9 is about -0.9 dBFS: loud, with headroom. */
 const TARGET_PEAK = 0.9
 /** Never amplify more than this (40 = +32 dB), so a near-silent file isn't turned into hiss. */
@@ -27,10 +29,16 @@ export class AudioManager {
       if (!Ctx) { return null }
       this.#ctx = new Ctx()
     }
-    if (this.#ctx.state === 'suspended') {
+    if (this.#ctx.state !== 'running') {
       this.#ctx.resume()
     }
     return this.#ctx
+  }
+
+  /** Called from a user gesture (see audioUnlock.js) so iOS lets later sounds play. */
+  unlock() {
+    const ctx = this.#context()
+    if (ctx) { unlockContext(ctx) }
   }
 
   /** Fetches and decodes a clip and works out its gain. Cached per URL. */

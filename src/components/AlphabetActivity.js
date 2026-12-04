@@ -132,15 +132,25 @@ class AlphabetActivity extends HTMLElement {
         good: t('alphabet.tracing.good'), great: t('alphabet.tracing.great'),
       },
       // A good trace counts as practice too (still once per letter per day)
-      onScore: () => this.#earnStar(card, index),
+      onScore: stars => this.#earnStar(card, index, stars),
     })
   }
 
   /** First time hearing this letter today: star toward the daily goal (+ lifetime total). */
-  #earnStar(card, index) {
-    if (!singletons.progressManager.recordLetterPracticed(index)) { return }
+  #earnStar(card, index, stars) {
+    // A perfect 3-star trace always gets the celebratory sound, even if today's star was already earned
+    const perfect = stars === 3
+    if (!singletons.progressManager.recordLetterPracticed(index)) {
+      if (perfect) { singletons.sfxManager.playCelebration() }
+      return
+    }
     singletons.scoreManager.addStars(1)
-    singletons.sfxManager.playChime()
+    if (perfect) {
+      singletons.sfxManager.playCelebration()
+    } else if (stars) {
+      // Tracing result only; simply tapping/hearing a letter stays silent (just the letter's audio)
+      singletons.sfxManager.playChime()
+    }
     card.classList.add('practiced', 'just-earned')
     this.#updateToday()
   }

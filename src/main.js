@@ -1,4 +1,5 @@
 import { singletons } from './classes/Singletons.js'
+import { installAudioUnlock } from './managers/audioUnlock.js'
 
 import './components/AppButton.js'
 import './components/WelcomePage.js'
@@ -12,6 +13,7 @@ import './components/AppRoot.js'
 
 async function initializeApp() {
   await singletons.initialize()
+  installAudioUnlock([ singletons.audioManager, singletons.sfxManager ])
   document.querySelector('app-root').start()
 }
 
